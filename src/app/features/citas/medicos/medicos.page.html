@@ -1,0 +1,64 @@
+<ion-content class="medicos-content">
+  <div class="container">
+
+    <!-- Header Colorido -->
+    <div class="header-colored">
+      <button class="btn-back" (click)="volver()">
+        <ion-icon name="chevron-back"></ion-icon>
+      </button>
+      <div class="header-content">
+        <h1>{{ especialidad?.nombre }}</h1>
+        <p>Selecciona un médico</p>
+      </div>
+    </div>
+
+    <!-- Barra de Búsqueda -->
+    <div class="search-section">
+      <ion-searchbar
+        placeholder="Buscar médico por nombre..."
+        [(ngModel)]="textoBusqueda"
+        mode="ios"
+        animated="true"
+        class="custom-searchbar">
+      </ion-searchbar>
+    </div>
+
+    <!-- Lista de Médicos -->
+    <div class="medicos-list" *ngIf="medicos.length === 0 && !textoBusqueda">
+      <div class="medico-card" *ngFor="let item of [1,2,3]">
+        <div class="doctor-avatar">
+          <ion-skeleton-text [animated]="true" style="width: 100%; height: 100%;"></ion-skeleton-text>
+        </div>
+        <div class="doctor-info">
+          <ion-skeleton-text [animated]="true" style="width: 60%; height: 18px;"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" style="width: 40%; height: 14px;"></ion-skeleton-text>
+          <div class="stars-rating">
+            <ion-skeleton-text [animated]="true" style="width: 80px; height: 12px;"></ion-skeleton-text>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="medicos-list" *ngIf="medicos.length > 0 || textoBusqueda">
+      <div
+        class="medico-card"
+        [ngClass]="'color-' + (medicos.indexOf(med) % 6)"
+        *ngFor="let med of medicosFiltrados"
+        (click)="seleccionarMedico(med)">
+        <div class="doctor-avatar">
+          <img [src]="med.imagen" [alt]="med.nombre" class="doctor-image" />
+        </div>
+        <div class="doctor-info">
+          <h3 class="doctor-name">{{ med.nombre }}</h3>
+          <p class="doctor-experience">{{ med.experiencia }} de experiencia</p>
+          <div class="stars-rating">
+            <ion-icon name="star" *ngFor="let e of getEstrellas(med.estrellas)"></ion-icon>
+            <ion-icon name="star-outline" *ngFor="let e of getEstrellasVacias(med.estrellas)"></ion-icon>
+          </div>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow-icon"></ion-icon>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

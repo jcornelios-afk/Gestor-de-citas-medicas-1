@@ -1,0 +1,118 @@
+<ion-content class="home-content" [scrollY]="true">
+  <div class="home-container">
+
+    <!-- Header con saludo y notificaciones -->
+    <div class="header-section">
+      <div class="header-avatar">
+        <ion-icon name="person"></ion-icon>
+      </div>
+      <div class="header-greeting">
+        <h1 class="greeting-text">Bienvenido</h1>
+        <p class="patient-name">{{ paciente?.nombre || 'Paciente' }}</p>
+      </div>
+      <button class="notif-btn" (click)="irNotificaciones()">
+        <ion-icon name="notifications"></ion-icon>
+        <span class="notif-badge" *ngIf="hayNotificacionesNuevas"></span>
+      </button>
+    </div>
+
+    <!-- Próxima cita destacada -->
+    <div class="upcoming-appointment" *ngIf="!isLoading && proximaCita">
+      <div class="appointment-label">
+        <span class="status-indicator"></span>
+        <span>Próxima Cita</span>
+      </div>
+      <div class="appointment-content">
+        <div class="appointment-main">
+          <h2 class="specialty">{{ proximaCita?.especialidad }}</h2>
+          <p class="doctor-name">Con {{ proximaCita?.medico }}</p>
+        </div>
+        <div class="appointment-details">
+          <div class="detail-item">
+            <ion-icon name="calendar"></ion-icon>
+            <span>{{ proximaCita?.dia }} de {{ proximaCita?.mes }}</span>
+          </div>
+          <div class="detail-item">
+            <ion-icon name="time"></ion-icon>
+            <span>{{ proximaCita?.hora }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cargando - Esqueletos de carga -->
+    <div class="upcoming-appointment loading-skeleton" *ngIf="isLoading">
+      <div class="appointment-label">
+        <ion-skeleton-text [animated]="true" style="width: 100px; height: 16px; border-radius: 4px;"></ion-skeleton-text>
+      </div>
+      <div class="appointment-content">
+        <div class="appointment-main">
+          <ion-skeleton-text [animated]="true" style="width: 60%; height: 24px; margin-bottom: 8px;"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" style="width: 40%; height: 16px;"></ion-skeleton-text>
+        </div>
+        <div class="appointment-details">
+          <ion-skeleton-text [animated]="true" style="width: 80px; height: 14px; margin-right: 16px;"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" style="width: 60px; height: 14px;"></ion-skeleton-text>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sin citas pendientes -->
+    <div class="upcoming-appointment no-appointment" *ngIf="!isLoading && !proximaCita">
+      <div class="appointment-label">
+        <span class="status-indicator empty"></span>
+        <span>Sin Citas Pendientes</span>
+      </div>
+      <div class="appointment-content">
+        <p class="no-appointment-text">No tienes citas programadas. ¡Agenda una ahora!</p>
+      </div>
+    </div>
+
+    <!-- Sección de accesos principales -->
+    <div class="quick-actions-section">
+      <h3 class="section-title">Accesos Rápidos</h3>
+      <div class="actions-grid">
+        <button class="action-btn schedule" (click)="irAgendarCita()">
+          <div class="action-icon">
+            <ion-icon name="add-circle"></ion-icon>
+          </div>
+          <span class="action-text">Agendar</span>
+          <span class="action-desc">Nueva cita</span>
+        </button>
+
+        <button class="action-btn history" (click)="irHistorial()">
+          <div class="action-icon">
+            <ion-icon name="document-text"></ion-icon>
+          </div>
+          <span class="action-text">Historial</span>
+          <span class="action-desc">Mis registros</span>
+        </button>
+
+        <button class="action-btn manage" (click)="irGestionarCita()">
+          <div class="action-icon">
+            <ion-icon name="create"></ion-icon>
+          </div>
+          <span class="action-text">Gestionar</span>
+          <span class="action-desc">Modificar cita</span>
+        </button>
+
+        <button class="action-btn profile" (click)="irPerfil()">
+          <div class="action-icon">
+            <ion-icon name="person"></ion-icon>
+          </div>
+          <span class="action-text">Perfil</span>
+          <span class="action-desc">Mis datos</span>
+        </button>
+
+        <button class="action-btn alerts" (click)="irNotificaciones()">
+          <div class="action-icon">
+            <ion-icon name="alert-circle"></ion-icon>
+          </div>
+          <span class="action-text">Alertas</span>
+          <span class="action-desc">Mis avisos</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

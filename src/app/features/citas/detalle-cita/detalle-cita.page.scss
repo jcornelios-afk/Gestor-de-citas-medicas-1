@@ -1,0 +1,81 @@
+.detalle-cita-content {
+  --background: #f6f8fb;
+}
+
+.detalle-panel {
+  margin: 24px 18px;
+  padding: 18px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(31, 42, 68, 0.08);
+}
+
+.estado {
+  display: inline-flex;
+  margin-bottom: 18px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.estado.pendiente {
+  background: #e8875b;
+}
+
+.estado.completada {
+  background: #5a9e7e;
+}
+
+.estado.cancelada {
+  background: #c75b6e;
+}
+
+.detalle-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.detalle-item ion-icon {
+  color: #3b6fa0;
+  font-size: 24px;
+}
+
+.label,
+.codigo span {
+  display: block;
+  color: #687386;
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+.detalle-item strong,
+.codigo strong {
+  color: #1f2a44;
+  font-size: 15px;
+}
+
+.codigo {
+  margin-top: 18px;
+  padding: 14px;
+  background: #f1f5f9;
+  border-radius: 8px;
+}
+
+.sin-cita {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  min-height: 70vh;
+  color: #687386;
+  text-align: center;
+}
+
+.sin-cita ion-icon {
+  font-size: 42px;
+}

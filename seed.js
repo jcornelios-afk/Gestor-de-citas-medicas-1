@@ -1,5 +1,6 @@
 const { initializeApp } = require('firebase/app');
 const { getFirestore, collection, doc, setDoc, deleteDoc, getDocs } = require('firebase/firestore');
+const { getAuth, createUserWithEmailAndPassword } = require('firebase/auth');
 
 const firebaseConfig = {
   apiKey: "AIzaSyDN43rzcdZRKswJj0D2V8pmHdHeb8nlX-4",
@@ -12,36 +13,30 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+const auth = getAuth(app);
 
 async function seed() {
-  // Borrar especialidades existentes
-  const col = collection(db, 'especialidades');
-  const snapshot = await getDocs(col);
-  for (const docSnap of snapshot.docs) {
-    await deleteDoc(doc(db, 'especialidades', docSnap.id));
-    console.log('Borrado:', docSnap.id);
+  // ============ CREAR USUARIOS ============
+  console.log('--- Creando usuarios ---');
+  const usuarios = [
+    { email: 'marcos.ramirez@email.com', password: 'marcos2026' },
+    { email: 'maria.lopez@email.com', password: 'maria2026' }
+  ];
+
+  for (const user of usuarios) {
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, user.email, user.password);
+      console.log('Usuario creado:', user.email);
+    } catch (err) {
+      if (err.code === 'auth/email-already-in-use') {
+        console.log('Ya existe:', user.email);
+      } else {
+        console.error('Error:', err.message);
+      }
+    }
   }
 
-  // Crear especialidades nuevas
-  const especialidades = {
-    cardio1: { nombre: 'Cardiología', icono: 'heart-outline', medicos: 5 },
-    pedia1: { nombre: 'Pediatría', icono: 'happy-outline', medicos: 4 },
-    trauma1: { nombre: 'Traumatología', icono: 'fitness-outline', medicos: 3 },
-    derma1: { nombre: 'Dermatología', icono: 'sunny-outline', medicos: 2 },
-    ofta1: { nombre: 'Oftalmología', icono: 'eye-outline', medicos: 3 },
-    gine1: { nombre: 'Ginecología', icono: 'flower-outline', medicos: 4 },
-    neuro1: { nombre: 'Neurología', icono: 'pulse-outline', medicos: 3 },
-    odonto1: { nombre: 'Odontología', icono: 'sparkles-outline', medicos: 4 },
-    psiq1: { nombre: 'Psiquiatría', icono: 'chatbubbles-outline', medicos: 2 },
-    gral1: { nombre: 'Medicina General', icono: 'medkit-outline', medicos: 8 }
-  };
-
-  for (const [id, data] of Object.entries(especialidades)) {
-    await setDoc(doc(db, 'especialidades', id), data);
-    console.log('Especialidad creada:', data.nombre);
-  }
-
-  console.log('Especialidades sembradas correctamente');
+  console.log('Usuarios listos');
 }
 
 seed().catch(err => console.error('Error:', err));

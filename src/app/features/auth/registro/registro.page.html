@@ -1,0 +1,121 @@
+<ion-content class="login-content" [scrollY]="true">
+
+  <!-- Fondo decorativo con burbujas brillantes y difuminadas -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="login-container">
+    <div class="login-card">
+
+      <!-- Hero Header -->
+      <div class="hero">
+        <img src="assets/icon/mi-logo.ico" alt="Logo" class="logo-icon" />
+        <h1>Crear Cuenta</h1>
+        <div class="hospital-badge">
+          <span class="status-dot"></span>
+          <span class="hospital-name">Hospital Sergio E. Bernales</span>
+        </div>
+      </div>
+
+      <!-- Formulario -->
+      <form class="formulario" [formGroup]="registroForm" (ngSubmit)="registro()">
+
+        <div class="campo">
+          <label>DNI</label>
+          <div class="input-wrapper" [class.has-content]="registroForm.get('dni')?.value">
+            <ion-icon name="card-outline" class="input-icon"></ion-icon>
+            <ion-input
+              type="tel"
+              formControlName="dni"
+              maxlength="8"
+              placeholder="12345678"
+              class="custom-input">
+            </ion-input>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Nombre completo</label>
+          <div class="input-wrapper" [class.has-content]="registroForm.get('nombre')?.value">
+            <ion-icon name="person-outline" class="input-icon"></ion-icon>
+            <ion-input
+              type="text"
+              formControlName="nombre"
+              placeholder="Marcos Ramirez"
+              class="custom-input">
+            </ion-input>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Correo electrónico</label>
+          <div class="input-wrapper" [class.has-content]="registroForm.get('email')?.value">
+            <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+            <ion-input
+              type="email"
+              formControlName="email"
+              placeholder="correo@email.com"
+              class="custom-input">
+            </ion-input>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Contraseña</label>
+          <div class="input-wrapper" [class.has-content]="registroForm.get('contrasena')?.value">
+            <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+            <ion-input
+              [type]="mostrarContrasena ? 'text' : 'password'"
+              formControlName="contrasena"
+              placeholder="••••••••"
+              class="custom-input">
+            </ion-input>
+            <ion-button fill="clear" class="btn-toggle-eye" (click)="toggleContrasena()">
+              <ion-icon [name]="mostrarContrasena ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Confirmar contraseña</label>
+          <div class="input-wrapper" [class.has-content]="registroForm.get('confirmarContrasena')?.value">
+            <ion-icon name="shield-checkmark-outline" class="input-icon"></ion-icon>
+            <ion-input
+              [type]="mostrarContrasena ? 'text' : 'password'"
+              formControlName="confirmarContrasena"
+              placeholder="••••••••"
+              class="custom-input">
+            </ion-input>
+          </div>
+        </div>
+
+        <!-- Botón Registrar -->
+        <ion-button
+          type="submit"
+          expand="block"
+          [disabled]="registroForm.invalid"
+          class="boton-ingresar">
+          <span>Crear Cuenta</span>
+          <ion-icon name="person-add-outline" class="btn-arrow"></ion-icon>
+        </ion-button>
+
+        <!-- Mensaje de Error -->
+        <div class="error-mensaje" *ngIf="mensajeError">
+          <ion-icon name="alert-circle-outline"></ion-icon>
+          <span>{{ mensajeError }}</span>
+        </div>
+
+      </form>
+
+      <!-- Footer para Login -->
+      <div class="login-footer">
+        <p>¿Ya tienes cuenta? <span class="link-registro" (click)="irLogin()">Inicia sesión</span></p>
+      </div>
+
+    </div>
+  </div>
+
+</ion-content>

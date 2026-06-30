@@ -1,0 +1,133 @@
+<ion-content class="horario-content">
+  <div class="container">
+
+    <div class="header-colored">
+      <button class="btn-back" (click)="volver()">
+        <ion-icon name="chevron-back"></ion-icon>
+      </button>
+      <div class="header-content">
+        <h1>Seleccionar Horario</h1>
+        <p>{{ especialidad?.nombre }}</p>
+      </div>
+    </div>
+
+    <div class="doctor-card">
+      <div class="doctor-header">
+        <h2>{{ medico?.nombre }}</h2>
+        <p>{{ medico?.experiencia }} de experiencia</p>
+      </div>
+    </div>
+
+    <div class="calendar-section">
+      <div class="calendar-card">
+        <div class="month-header">
+          <ion-icon 
+            class="nav-arrow" 
+            name="chevron-back-outline" 
+            (click)="retrocederMes()"
+            [class.hidden]="!mesAdelantado">
+          </ion-icon>
+          <span class="month-text">{{ mesActual }}</span>
+          <ion-icon 
+            class="nav-arrow" 
+            name="chevron-forward-outline" 
+            (click)="avanzarMes()"
+            [class.hidden]="mesAdelantado">
+          </ion-icon>
+        </div>
+
+        <div class="weekdays">
+          <span class="weekday" *ngFor="let dia of diasSemana">{{ dia }}</span>
+        </div>
+
+        <div class="days-grid">
+          <div 
+            class="day-item" 
+            *ngFor="let dia of diasNumeros"
+            [class.unavailable]="esDiaNoDisponible(dia)"
+            [class.selected]="dia === diaSeleccionado"
+            (click)="seleccionarDia(dia)">
+            <span class="day-number">{{ dia }}</span>
+            <span class="day-label" *ngIf="esDiaNoDisponible(dia)">No</span>
+          </div>
+        </div>
+
+        <div class="legend">
+          <div class="legend-item">
+            <div class="dot available"></div>
+            <span>Disponible</span>
+          </div>
+          <div class="legend-item">
+            <div class="dot unavailable"></div>
+            <span>No disponible</span>
+          </div>
+          <div class="legend-item">
+            <div class="dot selected"></div>
+            <span>Seleccionado</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="schedule-section" *ngIf="diaSeleccionado">
+      <div class="shift">
+        <div class="shift-header">
+          <ion-icon name="sunny-outline"></ion-icon>
+          <span>Mañana</span>
+        </div>
+        <div class="hours-grid">
+          <button 
+            class="hour-btn" 
+            *ngFor="let hora of horasManana"
+            [class.busy]="esHoraNoDisponible(hora)"
+            [class.selected]="hora === horaSeleccionada"
+            [disabled]="esHoraNoDisponible(hora)"
+            (click)="seleccionarHora(hora)">
+            <span class="hour-time">{{ hora }}</span>
+            <span class="hour-status" [class.free]="!esHoraNoDisponible(hora)">
+              {{ esHoraOcupada(hora) ? 'Ocupado' : (esHoraPasada(hora) ? 'Pasado' : 'Libre') }}
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="shift">
+        <div class="shift-header">
+          <ion-icon name="moon-outline"></ion-icon>
+          <span>Tarde</span>
+        </div>
+        <div class="hours-grid">
+          <button 
+            class="hour-btn" 
+            *ngFor="let hora of horasTarde"
+            [class.busy]="esHoraNoDisponible(hora)"
+            [class.selected]="hora === horaSeleccionada"
+            [disabled]="esHoraNoDisponible(hora)"
+            (click)="seleccionarHora(hora)">
+            <span class="hour-time">{{ hora }}</span>
+            <span class="hour-status" [class.free]="!esHoraNoDisponible(hora)">
+              {{ esHoraOcupada(hora) ? 'Ocupado' : (esHoraPasada(hora) ? 'Pasado' : 'Libre') }}
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="no-selection" *ngIf="!diaSeleccionado">
+      <ion-icon name="calendar-outline"></ion-icon>
+      <p>Selecciona un día disponible para ver los horarios</p>
+    </div>
+
+  </div>
+</ion-content>
+
+<ion-footer>
+  <div class="footer-content">
+    <button 
+      class="btn-continue"
+      [disabled]="!horaSeleccionada"
+      (click)="continuar()">
+      Continuar
+    </button>
+  </div>
+</ion-footer>

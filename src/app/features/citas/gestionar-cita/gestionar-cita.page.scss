@@ -1,0 +1,356 @@
+ion-content {
+  --background: #f0f4f8 !important;
+  background-color: #f0f4f8;
+}
+
+.gestion-content {
+  --background: transparent !important;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px 16px 28px;
+}
+
+.header-colored {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #3182ce 0%, #2c5aa0 100%);
+  border-radius: 12px;
+}
+
+.btn-back {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-back ion-icon {
+  font-size: 20px;
+}
+
+.header-content h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.header-content p {
+  margin: 2px 0 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.appointment-card {
+  min-height: 172px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #3182ce;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(49, 130, 206, 0.15);
+}
+
+.card-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.appointment-card h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.doctor {
+  margin: 4px 0 16px;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.details-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.detail-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.code-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 12px;
+}
+
+.actions-card,
+.reschedule-panel,
+.empty-card {
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.actions-card {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.manage-action {
+  min-height: 108px;
+  padding: 14px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.manage-action:disabled {
+  opacity: 0.65;
+}
+
+.action-symbol {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-symbol ion-icon {
+  font-size: 24px;
+}
+
+.reschedule .action-symbol {
+  background: #3182ce;
+}
+
+.cancel .action-symbol {
+  background: #e53e3e;
+}
+
+.manage-action strong,
+.manage-action small {
+  display: block;
+  text-align: center;
+}
+
+.manage-action strong {
+  color: #1a202c;
+  font-size: 14px;
+}
+
+.manage-action small {
+  margin-top: 3px;
+  color: #718096;
+  font-size: 11px;
+}
+
+.reschedule-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.reschedule-panel h3 {
+  margin: 0;
+  color: #1a202c;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.month-header {
+  color: #3182ce;
+  font-weight: 700;
+}
+
+.weekdays,
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+
+.weekdays span {
+  color: #718096;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.day-btn,
+.hour-btn {
+  border: 2px solid #e2e8f0;
+  background: #f7fafc;
+  color: #1a202c;
+  font-family: inherit;
+  font-weight: 700;
+}
+
+.day-btn {
+  aspect-ratio: 1;
+  border-radius: 12px;
+}
+
+.hours-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.loading-hours {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #718096;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.loading-hours ion-spinner {
+  --color: #3182ce;
+  width: 20px;
+  height: 20px;
+}
+
+.hour-btn {
+  min-height: 42px;
+  border-radius: 12px;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.day-btn.selected,
+.hour-btn.selected {
+  border-color: #3182ce;
+  background: #3182ce;
+  color: #ffffff;
+}
+
+.hour-btn.busy {
+  border-color: #e53e3e;
+  background: #fed7d7;
+  color: #c53030;
+  cursor: not-allowed;
+}
+
+.hour-btn small {
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.save-btn {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 12px;
+  background: #3182ce;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.save-btn:disabled {
+  background: #cbd5e1;
+  color: #a0aec0;
+}
+
+.message {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #e6fffa;
+  color: #276749;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.empty-card {
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #718096;
+}
+
+.empty-card ion-icon {
+  color: #cbd5e1;
+  font-size: 46px;
+}
+
+.empty-card h2 {
+  margin: 8px 0 0;
+  color: #1a202c;
+  font-size: 20px;
+}
+
+.empty-card p {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 16px 12px 24px;
+  }
+
+  .appointment-card {
+    padding: 20px;
+  }
+
+  .appointment-card h2 {
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,220 @@
+ion-content {
+  --background: #f0f4f8 !important;
+  background-color: #f0f4f8;
+}
+
+.medicos-content {
+  --background: transparent !important;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Header Colorido */
+.header-colored {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #3182ce 0%, #2c5aa0 100%);
+  border-radius: 12px;
+  margin: 16px 16px 0;
+}
+
+.btn-back {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+
+  ion-icon {
+    font-size: 20px;
+    color: #ffffff;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.header-content {
+  flex: 1;
+}
+
+.header-content h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.header-content p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+
+/* Barra de Búsqueda */
+.search-section {
+  padding: 0 16px;
+  margin-top: -8px;
+}
+
+.custom-searchbar {
+  --background: #ffffff;
+  --color: #1a202c; // Color del texto que escribes
+  --border-radius: 12px;
+  --placeholder-color: #718096;
+  --icon-color: #3182ce;
+  --clear-button-color: #718096;
+  padding: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Lista de Médicos */
+.medicos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 16px 24px;
+}
+
+.medico-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.doctor-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 3px solid #e2e8f0;
+}
+
+.doctor-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.doctor-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.doctor-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a202c;
+}
+
+.doctor-experience {
+  margin: 0;
+  font-size: 12px;
+  color: #718096;
+  font-weight: 500;
+}
+
+.stars-rating {
+  display: flex;
+  gap: 2px;
+  margin-top: 4px;
+
+  ion-icon {
+    font-size: 14px;
+    color: #f59e0b;
+  }
+}
+
+.arrow-icon {
+  font-size: 20px;
+  color: #cbd5e1;
+  flex-shrink: 0;
+}
+
+/* Color variations para cada médico */
+.medico-card.color-0 {
+  border-color: #3182ce;
+}
+
+.medico-card.color-1 {
+  border-color: #9f7aea;
+}
+
+.medico-card.color-2 {
+  border-color: #ed8936;
+}
+
+.medico-card.color-3 {
+  border-color: #e53e3e;
+}
+
+.medico-card.color-4 {
+  border-color: #38b2ac;
+}
+
+.medico-card.color-5 {
+  border-color: #2f855a;
+}
+
+@media (max-width: 480px) {
+  .header-colored {
+    margin: 16px 12px 0;
+    padding: 20px;
+  }
+
+  .header-content h1 {
+    font-size: 24px;
+  }
+
+  .medicos-list {
+    padding: 0 12px 24px;
+  }
+
+  .medico-card {
+    padding: 14px;
+  }
+
+  .doctor-avatar {
+    width: 56px;
+    height: 56px;
+  }
+
+  .doctor-name {
+    font-size: 14px;
+  }
+}

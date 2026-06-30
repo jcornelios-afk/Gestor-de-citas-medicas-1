@@ -1,0 +1,86 @@
+<ion-content class="login-content" [scrollY]="false">
+  
+  <!-- Fondo decorativo con burbujas brillantes y difuminadas -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="login-container">
+    <div class="login-card">
+      
+      <!-- Hero Header -->
+      <div class="hero">
+        <img src="assets/icon/mi-logo.ico" alt="Logo" class="logo-icon" />
+        <h1>Mis Citas</h1>
+        <div class="hospital-badge">
+          <span class="status-dot"></span>
+          <span class="hospital-name">Hospital Sergio E. Bernales</span>
+        </div>
+      </div>
+
+      <!-- Formulario -->
+      <div class="formulario">
+        
+        <div class="campo">
+          <label>DNI</label>
+          <div class="input-wrapper" [class.has-content]="dni && dni.length > 0">
+            <ion-icon name="card-outline" class="input-icon"></ion-icon>
+            <ion-input 
+              type="tel"
+              [(ngModel)]="dni" 
+              maxlength="8"
+              placeholder="12345678"
+              class="custom-input">
+            </ion-input>
+          </div>
+          <div class="input-hint" *ngIf="dni && dni.length > 0 && dni.length !== 8">
+            <ion-icon name="alert-circle-outline"></ion-icon>
+            <span>8 dígitos requeridos</span>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Contraseña</label>
+          <div class="input-wrapper" [class.has-content]="contrasena && contrasena.length > 0">
+            <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+            <ion-input 
+              [type]="mostrarContrasena ? 'text' : 'password'"
+              [(ngModel)]="contrasena"
+              placeholder="••••••••"
+              class="custom-input">
+            </ion-input>
+            <ion-button fill="clear" class="btn-toggle-eye" (click)="toggleContrasena()">
+              <ion-icon [name]="mostrarContrasena ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+
+        <!-- Botón Ingresar -->
+        <ion-button 
+          expand="block" 
+          (click)="login()" 
+          [disabled]="!dni || !contrasena"
+          class="boton-ingresar">
+          <span>Ingresar</span>
+          <ion-icon name="arrow-forward-outline" class="btn-arrow"></ion-icon>
+        </ion-button>
+
+        <!-- Mensaje de Error -->
+        <div class="error-mensaje" *ngIf="mensajeError">
+          <ion-icon name="alert-circle-outline"></ion-icon>
+          <span>{{ mensajeError }}</span>
+        </div>
+
+      </div>
+
+      <!-- Footer para Registro -->
+      <div class="login-footer">
+        <p>¿Primera vez? <span class="link-registro" (click)="irRegistro()">Crea tu cuenta aquí</span></p>
+      </div>
+
+    </div>
+  </div>
+
+</ion-content>

@@ -1,0 +1,62 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="volver()">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Notificaciones</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="marcarTodasComoLeidas()">
+        <ion-icon slot="icon-only" name="checkmark-done-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="notificaciones-content">
+
+  <div class="cargando-notificaciones-skeletons" *ngIf="isLoading">
+    <div class="notificacion-item" *ngFor="let item of [1,2,3,4,5]">
+      <div class="icono-notificacion">
+        <ion-skeleton-text [animated]="true" style="width: 100%; height: 100%; border-radius: 50%;"></ion-skeleton-text>
+      </div>
+      <div class="contenido-notificacion">
+        <div class="notificacion-header">
+          <ion-skeleton-text [animated]="true" style="width: 40%; height: 16px;"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" style="width: 20%; height: 12px;"></ion-skeleton-text>
+        </div>
+        <ion-skeleton-text [animated]="true" style="width: 90%; height: 14px; margin-top: 8px;"></ion-skeleton-text>
+      </div>
+    </div>
+  </div>
+
+  <div class="sin-notificaciones" *ngIf="!isLoading && notificaciones.length === 0" style="text-align: center; margin-top: 50px; opacity: 0.6;">
+    <ion-icon name="notifications-off-outline" style="font-size: 64px;"></ion-icon>
+    <p>No tienes notificaciones por ahora.</p>
+  </div>
+
+  <div class="lista-notificaciones" *ngIf="!isLoading && notificaciones.length > 0">
+    <div
+      class="notificacion-item"
+      *ngFor="let not of notificaciones"
+      [class.no-leida]="!not.leida"
+      (click)="marcarLeida(not)">
+
+      <div class="icono-notificacion" [style.background]="not.color + '20'">
+        <ion-icon [name]="not.icono" [style.color]="not.color"></ion-icon>
+      </div>
+
+      <div class="contenido-notificacion">
+        <div class="notificacion-header">
+          <span class="notificacion-titulo">{{ not.titulo }}</span>
+          <span class="notificacion-fecha">{{ formatFecha(not.fecha) }}</span>
+        </div>
+        <p class="notificacion-mensaje">{{ not.mensaje }}</p>
+      </div>
+
+      <div class="punto-leida" *ngIf="!not.leida"></div>
+    </div>
+  </div>
+
+</ion-content>

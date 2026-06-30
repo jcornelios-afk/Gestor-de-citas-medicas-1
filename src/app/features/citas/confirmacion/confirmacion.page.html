@@ -1,0 +1,74 @@
+<ion-content class="confirmacion-content">
+  <div class="container">
+
+    <!-- Success Message -->
+    <div class="success-section">
+      <div class="checkmark-circle">
+        <ion-icon name="checkmark"></ion-icon>
+      </div>
+      <h1>¡Cita Agendada!</h1>
+      <p>Tu cita ha sido registrada exitosamente</p>
+    </div>
+
+    <!-- Appointment Details -->
+    <div class="appointment-details-card">
+      <div class="detail-row">
+        <div class="detail-icon specialty">
+          <ion-icon name="medkit"></ion-icon>
+        </div>
+        <div class="detail-info">
+          <span class="detail-label">Especialidad</span>
+          <span class="detail-value">{{ cita?.especialidad }}</span>
+        </div>
+      </div>
+
+      <div class="detail-divider"></div>
+
+      <div class="detail-row">
+        <div class="detail-icon doctor">
+          <ion-icon name="person"></ion-icon>
+        </div>
+        <div class="detail-info">
+          <span class="detail-label">Médico</span>
+          <span class="detail-value">{{ cita?.medico }}</span>
+        </div>
+      </div>
+
+      <div class="detail-divider"></div>
+
+      <div class="detail-row">
+        <div class="detail-icon date">
+          <ion-icon name="calendar"></ion-icon>
+        </div>
+        <div class="detail-info">
+          <span class="detail-label">Fecha</span>
+          <span class="detail-value">{{ cita?.dia }} de {{ cita?.mes }}</span>
+        </div>
+      </div>
+
+      <div class="detail-divider"></div>
+
+      <div class="detail-row">
+        <div class="detail-icon time">
+          <ion-icon name="time"></ion-icon>
+        </div>
+        <div class="detail-info">
+          <span class="detail-label">Hora</span>
+          <span class="detail-value">{{ cita?.hora }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appointment Code -->
+    <div class="code-section">
+      <span class="code-label">Código de cita</span>
+      <span class="code-number">#CITA-2026-0042</span>
+    </div>
+
+    <!-- Button -->
+    <button class="btn-home" (click)="volverHome()">
+      Volver al Inicio
+    </button>
+
+  </div>
+</ion-content>

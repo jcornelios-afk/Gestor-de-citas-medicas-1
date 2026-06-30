@@ -1,0 +1,124 @@
+<ion-content class="gestion-content" [scrollY]="true">
+  <div class="container">
+    <div class="header-colored">
+      <button class="btn-back" (click)="volver()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </button>
+      <div class="header-content">
+        <h1>Gestionar Cita</h1>
+        <p>Modifica tu cita agendada</p>
+      </div>
+    </div>
+
+    <section class="appointment-card" *ngIf="cita; else sinCita">
+      <div class="card-label">
+        <span class="status-dot"></span>
+        <span>Cita actual</span>
+      </div>
+
+      <h2>{{ cita.especialidad }}</h2>
+      <p class="doctor">Con {{ cita.medico }}</p>
+
+      <div class="details-row">
+        <div class="detail-pill">
+          <ion-icon name="calendar"></ion-icon>
+          <span>{{ cita.dia }} de {{ cita.mes }}</span>
+        </div>
+        <div class="detail-pill">
+          <ion-icon name="time"></ion-icon>
+          <span>{{ cita.hora }}</span>
+        </div>
+      </div>
+
+      <div class="code-row" *ngIf="cita.codigo">
+        <span>Codigo</span>
+        <strong>{{ cita.codigo }}</strong>
+      </div>
+    </section>
+
+    <section class="actions-card" *ngIf="cita && cita.estado !== 'cancelada'">
+      <button class="manage-action reschedule" (click)="mostrarReprogramacion()">
+        <span class="action-symbol">
+          <ion-icon name="calendar"></ion-icon>
+        </span>
+        <span>
+          <strong>Reprogramar</strong>
+          <small>Cambiar fecha y hora</small>
+        </span>
+      </button>
+
+      <button class="manage-action cancel" (click)="cancelarCita()" [disabled]="guardando">
+        <span class="action-symbol">
+          <ion-icon name="close"></ion-icon>
+        </span>
+        <span>
+          <strong>Cancelar</strong>
+          <small>Anular cita pendiente</small>
+        </span>
+      </button>
+    </section>
+
+    <section class="reschedule-panel" *ngIf="modoReprogramar && cita">
+      <h3>Nueva fecha</h3>
+
+      <div class="month-header">
+        <span>{{ mesActual }}</span>
+      </div>
+
+      <div class="weekdays">
+        <span *ngFor="let dia of diasSemana">{{ dia }}</span>
+      </div>
+
+      <div class="days-grid">
+        <button
+          class="day-btn"
+          *ngFor="let dia of diasNumeros"
+          [class.selected]="dia === diaSeleccionado"
+          (click)="seleccionarDia(dia)">
+          {{ dia }}
+        </button>
+      </div>
+
+      <h3>Nueva hora</h3>
+
+      <div class="loading-hours" *ngIf="cargandoHoras">
+        <ion-spinner name="crescent"></ion-spinner>
+        <span>Consultando disponibilidad...</span>
+      </div>
+
+      <div class="hours-grid">
+        <button
+          class="hour-btn"
+          *ngFor="let hora of horas"
+          [class.selected]="hora === horaSeleccionada"
+          [class.busy]="esHoraNoDisponible(hora)"
+          [disabled]="esHoraNoDisponible(hora) || cargandoHoras"
+          (click)="seleccionarHora(hora)">
+          <span>{{ hora }}</span>
+          <small *ngIf="esCitaActual(hora)">Actual</small>
+          <small *ngIf="!esCitaActual(hora) && horasOcupadas.includes(hora)">Ocupado</small>
+          <small *ngIf="!esCitaActual(hora) && !horasOcupadas.includes(hora) && esHoraPasada(hora)">Pasado</small>
+        </button>
+      </div>
+
+      <button
+        class="save-btn"
+        [disabled]="!tieneCambios() || !horaSeleccionada || esHoraNoDisponible(horaSeleccionada) || guardando"
+        (click)="guardarReprogramacion()">
+        Guardar cambios
+      </button>
+    </section>
+
+    <div class="message" *ngIf="mensaje">
+      {{ mensaje }}
+    </div>
+
+    <ng-template #sinCita>
+      <section class="empty-card">
+        <ion-icon name="calendar-clear"></ion-icon>
+        <h2>Sin cita pendiente</h2>
+        <p>No se encontro una cita agendada para modificar.</p>
+      </section>
+    </ng-template>
+  </div>
+</ion-content>

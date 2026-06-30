@@ -1,0 +1,56 @@
+<ion-content class="especialidades-content">
+  <div class="container">
+
+    <div class="header-colored">
+      <button class="btn-back" (click)="irHome()">
+        <ion-icon name="chevron-back"></ion-icon>
+      </button>
+      <div class="header-content">
+        <h1>Especialidades</h1>
+        <p>Selecciona una especialidad</p>
+      </div>
+    </div>
+
+    <div class="search-section">
+      <ion-searchbar
+        [(ngModel)]="textoBusqueda"
+        placeholder="Buscar especialidad..."
+        animated="true"
+        mode="ios"
+        class="custom-searchbar">
+      </ion-searchbar>
+    </div>
+
+    <!-- Esqueletos de carga -->
+    <div class="especialidades-list" *ngIf="cargando">
+      <div class="especialidad-card" *ngFor="let item of [1,2,3,4,5,6]">
+        <div class="card-icon skeleton-icon">
+          <ion-skeleton-text [animated]="true" style="width: 100%; height: 100%; border-radius: 12px;"></ion-skeleton-text>
+        </div>
+        <div class="card-content">
+          <ion-skeleton-text [animated]="true" style="width: 60%; height: 18px;"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" style="width: 40%; height: 14px;"></ion-skeleton-text>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lista de Especialidades -->
+    <div class="especialidades-list" *ngIf="!cargando">
+      <div
+        class="especialidad-card"
+        [ngClass]="'color-' + (especialidades.indexOf(esp) % 6)"
+        *ngFor="let esp of especialidadesFiltradas"
+        (click)="seleccionarEspecialidad(esp)">
+        <div class="card-icon">
+          <ion-icon [name]="esp.icono"></ion-icon>
+        </div>
+        <div class="card-content">
+          <h3 class="card-title">{{ esp.nombre }}</h3>
+          <p class="card-subtitle">{{ esp.medicos || 0 }} médicos disponibles</p>
+        </div>
+        <ion-icon name="chevron-forward" class="card-arrow"></ion-icon>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

@@ -1,0 +1,88 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="volver()">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Mi Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="perfil-content">
+
+  <div class="avatar-perfil">
+    <div class="iniciales-avatar">
+      <span>{{ paciente?.nombre?.charAt(0) }}</span>
+    </div>
+    <h2>{{ paciente?.nombre }}</h2>
+    <p>Paciente registrado</p>
+  </div>
+
+  <div class="info-cuenta">
+    <div class="info-item">
+      <ion-icon name="card-outline"></ion-icon>
+      <div class="info-texto">
+        <span class="info-label">DNI</span>
+        <span class="info-valor">{{ paciente?.dni }}</span>
+      </div>
+    </div>
+
+    <!-- Teléfono -->
+    <div class="info-item">
+      <ion-icon name="call-outline"></ion-icon>
+      <div class="info-texto">
+        <span class="info-label">Teléfono</span>
+        <div *ngIf="!editando">
+          <span class="info-valor">{{ paciente?.telefono || 'No registrado' }}</span>
+        </div>
+        <div *ngIf="editando">
+          <ion-input type="tel" [(ngModel)]="telefonoEdit" placeholder="Escribe tu teléfono" class="input-edicion"></ion-input>
+        </div>
+      </div>
+    </div>
+
+    <!-- Correo -->
+    <div class="info-item">
+      <ion-icon name="mail-outline"></ion-icon>
+      <div class="info-texto">
+        <span class="info-label">Correo electrónico</span>
+        <div *ngIf="!editando">
+          <span class="info-valor">{{ paciente?.email }}</span>
+        </div>
+        <div *ngIf="editando">
+          <ion-input type="email" [(ngModel)]="emailEdit" placeholder="Escribe tu correo" class="input-edicion"></ion-input>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="botones-perfil">
+    <!-- Botones Modo Lectura -->
+    <div *ngIf="!editando" class="layout-botones">
+      <ion-button expand="block" class="boton-perfil-pequeno boton-azul" (click)="habilitarEdicion()">
+        <ion-icon slot="start" name="create-outline"></ion-icon>
+        EDITAR INFORMACIÓN
+      </ion-button>
+
+      <ion-button expand="block" class="boton-perfil-pequeno boton-rojo" (click)="cerrarSesion()">
+        <ion-icon slot="start" name="log-out-outline"></ion-icon>
+        CERRAR SESIÓN
+      </ion-button>
+    </div>
+
+    <!-- Botones Modo Edición -->
+    <div *ngIf="editando" class="layout-botones">
+      <ion-button expand="block" class="boton-perfil-pequeno boton-azul" (click)="guardarCambios()">
+        <ion-icon slot="start" name="checkmark-outline"></ion-icon>
+        Guardar Cambios
+      </ion-button>
+
+      <ion-button expand="block" class="boton-perfil-pequeno boton-gris" (click)="cancelarEdicion()">
+        <ion-icon slot="start" name="close-outline"></ion-icon>
+        Cancelar
+      </ion-button>
+    </div>
+  </div>
+
+</ion-content>

@@ -1,0 +1,60 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="volver()">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Detalle de cita</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="detalle-cita-content">
+  <section class="detalle-panel" *ngIf="cita; else sinCita">
+    <div class="estado" [class]="cita.estado">{{ cita.estado }}</div>
+
+    <div class="detalle-item">
+      <ion-icon name="medkit-outline"></ion-icon>
+      <div>
+        <span class="label">Especialidad</span>
+        <strong>{{ cita.especialidad }}</strong>
+      </div>
+    </div>
+
+    <div class="detalle-item">
+      <ion-icon name="person-outline"></ion-icon>
+      <div>
+        <span class="label">Medico</span>
+        <strong>{{ cita.medico }}</strong>
+      </div>
+    </div>
+
+    <div class="detalle-item">
+      <ion-icon name="calendar-outline"></ion-icon>
+      <div>
+        <span class="label">Fecha</span>
+        <strong>{{ cita.fecha || (cita.dia + ' de ' + cita.mes) }}</strong>
+      </div>
+    </div>
+
+    <div class="detalle-item">
+      <ion-icon name="time-outline"></ion-icon>
+      <div>
+        <span class="label">Hora</span>
+        <strong>{{ cita.hora }}</strong>
+      </div>
+    </div>
+
+    <div class="codigo" *ngIf="cita.codigo">
+      <span>Codigo</span>
+      <strong>{{ cita.codigo }}</strong>
+    </div>
+  </section>
+
+  <ng-template #sinCita>
+    <div class="sin-cita">
+      <ion-icon name="document-text-outline"></ion-icon>
+      <p>No hay una cita seleccionada.</p>
+    </div>
+  </ng-template>
+</ion-content>

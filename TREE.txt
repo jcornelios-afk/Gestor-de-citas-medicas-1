@@ -1,0 +1,207 @@
+Gestor-de-citas-medicas-1/
+├── angular.json
+├── capacitor.config.ts
+├── ionic.config.json
+├── karma.conf.js
+├── .editorconfig
+├── .browserslistrc
+├── .eslintrc.json
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── seed.js
+├── tsconfig.json
+├── tsconfig.app.json
+├── tsconfig.spec.json
+├── .vscode/
+│   ├── settings.json
+│   └── extensions.json
+├── resources/
+│   ├── splash.png
+│   └── icon.png
+├── src/
+│   ├── index.html
+│   ├── main.ts
+│   ├── polyfills.ts
+│   ├── test.ts
+│   ├── zone-flags.ts
+│   ├── global.scss
+│   ├── theme/
+│   │   └── variables.scss
+│   ├── environments/
+│   │   ├── environment.ts
+│   │   └── environment.prod.ts
+│   ├── assets/
+│   │   ├── logo.ico
+│   │   ├── icon/
+│   │   │   └── mi-logo.ico
+│   │   └── medicos/
+│   │       ├── doctor1.jpg
+│   │       ├── doctor2.jpg
+│   │       ├── doctor3.jpg
+│   │       ├── doctor4.jpg
+│   │       └── doctor5.jpg
+│   └── app/
+│       ├── app.component.spec.ts
+│       ├── app.module.ts
+│       ├── app-routing.module.ts
+│       ├── app.component.html
+│       ├── app.component.ts
+│       └── app.component.scss
+│       ├── shared/
+│       │   └── models/
+│       │       ├── paciente.model.ts
+│       │       ├── notificacion.model.ts
+│       │       ├── medico.model.ts
+│       │       ├── especialidad.model.ts
+│       │       └── cita.model.ts
+│       ├── core/
+│       │   └── services/
+│       │       ├── citas.service.ts
+│       │       ├── auth.service.ts
+│       │       ├── especialidades.service.ts
+│       │       ├── medicos.service.ts
+│       │       └── session-storage.service.ts
+│       └── features/
+│           ├── home/
+│           │   ├── home.page.ts
+│           │   ├── home.page.scss
+│           │   └── home.page.html
+│           ├── perfil/
+│           │   ├── perfil.page.ts
+│           │   ├── perfil.page.scss
+│           │   └── perfil.page.html
+│           ├── auth/
+│           │   └── login/
+│           │       ├── login.page.ts
+│           │       ├── login.page.scss
+│           │       ├── login.page.html
+│           │       └── login-routing.module.ts
+│           ├── citas/
+│           │   ├── medicos/
+│           │   │   ├── medicos.page.ts
+│           │   │   ├── medicos.page.scss
+│           │   │   └── medicos.page.html
+│           │   ├── horario/
+│           │   │   ├── horario.page.ts
+│           │   │   ├── horario.page.scss
+│           │   │   └── horario.page.html
+│           │   ├── detalle-cita/
+│           │   │   ├── detalle-cita.page.ts
+│           │   │   ├── detalle-cita.page.scss
+│           │   │   └── detalle-cita.page.html
+│           │   ├── historial/
+│           │   │   ├── historial.page.ts
+│           │   │   ├── historial.page.scss
+│           │   │   └── historial.page.html
+│           │   ├── confirmacion/
+│           │   │   ├── confirmacion.page.ts
+│           │   │   ├── confirmacion.page.scss
+│           │   │   └── confirmacion.page.html
+│           │   └── especialidades/
+│           │       ├── especialidades.page.ts
+│           │       ├── especialidades.page.scss
+│           │       └── especialidades.page.html
+│           └── notificaciones/
+│               ├── notificaciones.page.ts
+│               ├── notificaciones.page.scss
+│               └── notificaciones.page.html
+├── www/
+│   ├── 1049.926bc1cfe266d6db.js
+│   ├── 1102.b3c625584da25f46.js
+│   ├── 1459.c6dfdcc6504895dd.js
+│   ├── 1577.f175a34a85ab8e2c.js
+│   ├── 1936.989dddfe323be09f.js
+│   ├── 2075.6e8c1c6e84774662.js
+│   ├── 2224.c80aa5a5e7467efb.js
+│   ├── 2348.92feeee9d0c585b7.js
+│   ├── 2375.192d917dd1e6ed4a.js
+│   ├── 2415.06b07d08e68a5e82.js
+│   ├── 2560.4b1a5be3989dbfe9.js
+│   ├── 2727.97cc575521afb079.js
+│   ├── 2885.b12109ebba7e1655.js
+│   ├── 3162.149af55d418a0364.js
+│   ├── 323.d28033a2103ff8da.js
+│   ├── 3368.50ab7b94a9481401.js
+│   ├── 3506.694617e3e1cdc857.js
+│   ├── 3511.5c6fdf2ac6aae479.js
+│   ├── 3532.b34893100a03562e.js
+│   ├── 3629.114bbc8d77e1a276.js
+│   ├── 3814.6cf25ae8d450430d.js
+│   ├── 3rdpartylicenses.txt
+│   ├── 4171.560ab33536c50f75.js
+│   ├── 4183.8de53a53d5db980c.js
+│   ├── 4380.235ba4972b47f2b5.js
+│   ├── 4406.5fb6bc4d9bdf126d.js
+│   ├── 441.983c3031b34e8257.js
+│   ├── 4463.7430756e43460b00.js
+│   ├── 4591.c76035d90d0233a9.js
+│   ├── 5001.fd9ef089ebf9599a.js
+│   ├── 5084.d66bd0ab6bb65361.js
+│   ├── 5100.86c836917d050a2a.js
+│   ├── 5197.402e87ef40a062c4.js
+│   ├── 5222.02dcf09761e770e8.js
+│   ├── 5712.a98702755a45d51c.js
+│   ├── 5727.11e3a05c15dfffe0.js
+│   ├── 5873.65432a5d345df60d.js
+│   ├── 5887.ebaef3361adcf505.js
+│   ├── 5949.bc087a553d6f89ba.js
+│   ├── 6024.f973a075b5129f57.js
+│   ├── 6289.0ef01ac4fcbf6da8.js
+│   ├── 6433.7b41def636590c6b.js
+│   ├── 6521.9d2a9c1f28145662.js
+│   ├── 6679.52ddda4225e01eb5.js
+│   ├── 6840.ec99aa086686bdda.js
+│   ├── 7030.04cb269fcbeea39b.js
+│   ├── 7076.03c541543ced2b6a.js
+│   ├── 7240.18b29473738a3641.js
+│   ├── 7372.d72faf53fdc2386c.js
+│   ├── 7428.280a07f274989f93.js
+│   ├── 7676.a58425930fff95cd.js
+│   ├── 770.31780ed3a1a2badb.js
+│   ├── 7720.c58716aa9a08c246.js
+│   ├── 7747.11eee26d9999ecc5.js
+│   ├── 7844.d46cc971204c0d92.js
+│   ├── 8066.bf6c7c046f2cf9b6.js
+│   ├── 8193.77f1b1ff3fd888c4.js
+│   ├── 8314.974ce32176d1ad3d.js
+│   ├── 8477.d417210943917ff7.js
+│   ├── 8584.bdb1d898cb82722c.js
+│   ├── 8805.afe7b69a64e840cf.js
+│   ├── 8814.07c2a0e30139e7bd.js
+│   ├── 8966.3fa4f2e4f8b10bda.js
+│   ├── 8970.a645d5d3db2c7fb2.js
+│   ├── 9013.8841924f9d960f70.js
+│   ├── 9073.3d2b4aaa0bd21afe.js
+│   ├── 9344.f16907baf8f9b4f3.js
+│   ├── 964.c9d900c40014fb62.js
+│   ├── 9977.8a7db417695a004b.js
+│   ├── assets/
+│   │   ├── icon/
+│   │   │   └── mi-logo.ico
+│   │   ├── logo.ico
+│   │   └── medicos/
+│   │       ├── doctor1.jpg
+│   │       ├── doctor2.jpg
+│   │       ├── doctor3.jpg
+│   │       ├── doctor4.jpg
+│   │       └── doctor5.jpg
+│   ├── common.365df7fef174b5b3.js
+│   ├── index.html
+│   ├── main.fa8216c6f6fd8d26.js
+│   ├── polyfills.95a1b9e101b0646f.js
+│   ├── runtime.4ea5bf4304a878b2.js
+│   ├── styles.60a1247b9c988594.css
+│   └── svg/
+│       ├── accessibility-outline.svg
+│       ├── accessibility-sharp.svg
+│       ├── accessibility.svg
+│       ├── add-circle-outline.svg
+│       ├── add-circle-sharp.svg
+│       ├── add-circle.svg
+│       ├── add-outline.svg
+│       ├── add-sharp.svg
+│       ├── add.svg
+│       ├── airplane-outline.svg
+│       └── ... (muchos SVGs en `www/svg/`)
+

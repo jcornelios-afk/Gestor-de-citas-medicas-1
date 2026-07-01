@@ -31,7 +31,9 @@ export class ConfirmacionPage {
     if (this.cita && !this.cita.id) {
       try {
         const paciente = this.sessionStorage.getPaciente();
-        this.cita.paciente_id = paciente?.dni ?? '';
+        // Estandarizamos: Usamos el UID de Firebase como identificador principal
+        this.cita.paciente_id = paciente?.uid || paciente?.dni || '';
+
         this.cita = await this.citasService.agendarCita(this.cita);
         this.sessionStorage.setCita(this.cita);
 

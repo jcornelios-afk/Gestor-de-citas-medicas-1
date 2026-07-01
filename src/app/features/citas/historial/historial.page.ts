@@ -35,8 +35,10 @@ export class HistorialPage implements OnInit {
   async cargarCitas() {
     this.isLoading = true;
     const paciente = this.sessionStorage.getPaciente();
-    if (paciente?.dni) {
-      const result = await this.citasService.getCitasPorPaciente(paciente.dni);
+    const idPaciente = paciente?.uid || paciente?.dni;
+
+    if (idPaciente) {
+      const result = await this.citasService.getCitasPorPaciente(idPaciente);
       // Ordenar por fecha descendente (más recientes primero)
       this.citas = result.sort((a, b) => {
         const ahora = new Date();

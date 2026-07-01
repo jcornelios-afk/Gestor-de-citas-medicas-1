@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Injector, runInInjectionContext } from '@angular/core';
 import { Auth, signInWithEmailAndPassword, signOut, createUserWithEmailAndPassword, updateEmail } from '@angular/fire/auth';
 import { Firestore, doc, updateDoc, getDoc, collection, query, where, getDocs, setDoc } from '@angular/fire/firestore';
 import { Paciente } from '../../shared/models/paciente.model';
@@ -13,7 +13,8 @@ export class AuthService {
 
   constructor(
     private auth: Auth,
-    private firestore: Firestore
+    private firestore: Firestore,
+    private injector: Injector
   ) {
     this.cargarSesion();
   }
@@ -26,28 +27,34 @@ export class AuthService {
   }
 
   async login(dni: string, contrasena: string): Promise<Paciente> {
-    const paciente = await this.getPacienteByDni(dni);
-    if (!paciente) throw new Error('DNI_NOT_FOUND');
+    return runInInjectionContext(this.injector, async () => {
+      const paciente = await this.getPacienteByDni(dni);
+      if (!paciente) throw new Error('DNI_NOT_FOUND');
 
-    await signInWithEmailAndPassword(this.auth, paciente.email!, contrasena);
-    this.setUsuario(paciente);
-    return paciente;
+      await signInWithEmailAndPassword(this.auth, paciente.email!, contrasena);
+      this.setUsuario(paciente);
+      return paciente;
+    });
   }
 
   async registro(paciente: Paciente, contrasena: string) {
-    const dniExiste = await this.verificarDni(paciente.dni);
-    if (dniExiste) throw new Error('DNI_ALREADY_EXISTS');
+    return runInInjectionContext(this.injector, async () => {
+      const dniExiste = await this.verificarDni(paciente.dni);
+      if (dniExiste) throw new Error('DNI_ALREADY_EXISTS');
 
-    const cred = await createUserWithEmailAndPassword(this.auth, paciente.email!, contrasena);
-    const nuevoPaciente = { ...paciente, uid: cred.user.uid };
+      const cred = await createUserWithEmailAndPassword(this.auth, paciente.email!, contrasena);
+      const nuevoPaciente = { ...paciente, uid: cred.user.uid };
 
-    await setDoc(doc(this.firestore, 'pacientes', nuevoPaciente.uid), nuevoPaciente);
-    return nuevoPaciente;
+      await setDoc(doc(this.firestore, 'pacientes', nuevoPaciente.uid), nuevoPaciente);
+      return nuevoPaciente;
+    });
   }
 
   async cerrarSesion() {
-    await signOut(this.auth);
-    this.setUsuario(null);
+    return runInInjectionContext(this.injector, async () => {
+      await signOut(this.auth);
+      this.setUsuario(null);
+    });
   }
 
   setUsuario(paciente: Paciente | null) {
@@ -60,53 +67,61 @@ export class AuthService {
   }
 
   async verificarDni(dni: string): Promise<boolean> {
-    const col = collection(this.firestore, 'pacientes');
-    const q = query(col, where('dni', '==', dni));
-    const snapshot = await getDocs(q);
-    return !snapshot.empty;
+    return runInInjectionContext(this.injector, async () => {
+      const col = collection(this.firestore, 'pacientes');
+      const q = query(col, where('dni', '==', dni));
+      const snapshot = await getDocs(q);
+      return !snapshot.empty;
+    });
   }
 
   async getPacienteData(uid: string): Promise<Paciente | null> {
-    const docRef = doc(this.firestore, 'pacientes', uid);
-    const docSnap = await getDoc(docRef);
-    if (docSnap.exists()) {
-      return { uid, ...docSnap.data() } as Paciente;
-    }
-    return null;
+    return runInInjectionContext(this.injector, async () => {
+      const docRef = doc(this.firestore, 'pacientes', uid);
+      const docSnap = await getDoc(docRef);
+      if (docSnap.exists()) {
+        return { uid, ...docSnap.data() } as Paciente;
+      }
+      return null;
+    });
   }
 
   async getPacienteByDni(dni: string): Promise<Paciente | null> {
-    const col = collection(this.firestore, 'pacientes');
-    const q = query(col, where('dni', '==', dni));
-    const snapshot = await getDocs(q);
+    return runInInjectionContext(this.injector, async () => {
+      const col = collection(this.firestore, 'pacientes');
+      const q = query(col, where('dni', '==', dni));
+      const snapshot = await getDocs(q);
 
-    if (snapshot.empty) return null;
+      if (snapshot.empty) return null;
 
-    const docSnap = snapshot.docs[0];
-    return { uid: docSnap.id, ...docSnap.data() } as Paciente;
+      const docSnap = snapshot.docs[0];
+      return { uid: docSnap.id, ...docSnap.data() } as Paciente;
+    });
   }
 
   async actualizarPerfil(paciente: Paciente) {
-    const user = this.auth.currentUser;
-    if (!user) throw new Error('No hay usuario autenticado');
+    return runInInjectionContext(this.injector, async () => {
+      const user = this.auth.currentUser;
+      if (!user) throw new Error('No hay usuario autenticado');
 
-    if (paciente.email && paciente.email !== user.email) {
-      try {
-        await updateEmail(user, paciente.email);
-      } catch (error: any) {
-        if (error.code === 'auth/requires-recent-login') {
-          throw new Error('REAUTH_REQUIRED');
+      if (paciente.email && paciente.email !== user.email) {
+        try {
+          await updateEmail(user, paciente.email);
+        } catch (error: any) {
+          if (error.code === 'auth/requires-recent-login') {
+            throw new Error('REAUTH_REQUIRED');
+          }
+          throw error;
         }
-        throw error;
       }
-    }
 
-    const docRef = doc(this.firestore, 'pacientes', user.uid);
-    await updateDoc(docRef, {
-      email: paciente.email,
-      telefono: paciente.telefono
+      const docRef = doc(this.firestore, 'pacientes', user.uid);
+      await updateDoc(docRef, {
+        email: paciente.email,
+        telefono: paciente.telefono
+      });
+
+      this.setUsuario(paciente);
     });
-
-    this.setUsuario(paciente);
   }
 }

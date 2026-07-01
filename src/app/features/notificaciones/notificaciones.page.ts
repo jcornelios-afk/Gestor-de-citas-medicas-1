@@ -26,14 +26,20 @@ export class NotificacionesPage implements OnInit {
   ) {}
 
   async ngOnInit() {
+    // Ya no es necesario cargar aquí
+  }
+
+  async ionViewWillEnter() {
     await this.cargarNotificaciones();
   }
 
   async cargarNotificaciones() {
     this.isLoading = true;
     const paciente = this.sessionStorage.getPaciente();
-    if (paciente?.dni) {
-      this.notificaciones = await this.notificacionesService.getNotificaciones(paciente.dni);
+    const idPaciente = paciente?.uid || paciente?.dni;
+
+    if (idPaciente) {
+      this.notificaciones = await this.notificacionesService.getNotificaciones(idPaciente);
     }
     this.isLoading = false;
   }
@@ -47,8 +53,10 @@ export class NotificacionesPage implements OnInit {
 
   async marcarTodasComoLeidas() {
     const paciente = this.sessionStorage.getPaciente();
-    if (paciente?.dni) {
-      await this.notificacionesService.marcarTodasComoLeidas(paciente.dni);
+    const idPaciente = paciente?.uid || paciente?.dni;
+
+    if (idPaciente) {
+      await this.notificacionesService.marcarTodasComoLeidas(idPaciente);
       this.notificaciones.forEach(n => n.leida = true);
       await this.uiUtils.mostrarToast('Todas las notificaciones marcadas como leídas.', 'success', 'checkmark-done-outline');
     }

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Injector, runInInjectionContext } from '@angular/core';
 import { CanActivate, Router, UrlTree } from '@angular/router';
 import { Auth, onAuthStateChanged } from '@angular/fire/auth';
 import { SessionStorageService } from '../services/session-storage.service';
@@ -10,7 +10,8 @@ export class AuthGuard implements CanActivate {
   constructor(
     private auth: Auth,
     private router: Router,
-    private sessionStorage: SessionStorageService
+    private sessionStorage: SessionStorageService,
+    private injector: Injector
   ) {}
 
   async canActivate(): Promise<boolean | UrlTree> {
@@ -27,10 +28,12 @@ export class AuthGuard implements CanActivate {
   }
 
   private esperarUsuarioFirebase(): Promise<unknown> {
-    return new Promise(resolve => {
-      const unsubscribe = onAuthStateChanged(this.auth, user => {
-        unsubscribe();
-        resolve(user);
+    return runInInjectionContext(this.injector, () => {
+      return new Promise(resolve => {
+        const unsubscribe = onAuthStateChanged(this.auth, user => {
+          unsubscribe();
+          resolve(user);
+        });
       });
     });
   }

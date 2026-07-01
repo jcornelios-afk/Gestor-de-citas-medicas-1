@@ -22,7 +22,10 @@ export class HomePage implements OnInit, OnDestroy {
   proximaCita: Cita | null = null;
   isLoading: boolean = true;
   hayNotificacionesNuevas: boolean = false;
+
   private userSub: Subscription | null = null;
+  private citaSub: Subscription | null = null;
+  private notifSub: Subscription | null = null;
 
   constructor(
     private router: Router,
@@ -36,37 +39,45 @@ export class HomePage implements OnInit, OnDestroy {
     this.userSub = this.authService.usuario$.subscribe(user => {
       this.paciente = user;
       if (user) {
-        this.cargarHome(user);
+        this.suscribirADatos(user);
       }
     });
   }
 
   ngOnDestroy() {
     this.userSub?.unsubscribe();
+    this.citaSub?.unsubscribe();
+    this.notifSub?.unsubscribe();
   }
 
-  async ionViewWillEnter() {
-    if (this.paciente) {
-      await this.cargarHome(this.paciente);
-    }
-  }
-
-  private async cargarHome(paciente: Paciente) {
+  private suscribirADatos(paciente: Paciente) {
     this.isLoading = true;
-
-    // Usamos el UID si está disponible, si no el DNI (para compatibilidad)
     const idPaciente = paciente.uid || paciente.dni;
 
-    if (idPaciente) {
-      const [proximaCita, tieneNuevas] = await Promise.all([
-        this.citasService.getProximaCita(idPaciente),
-        this.notificacionesService.tieneNotificacionesPendientes(idPaciente)
-      ]);
-
-      this.proximaCita = proximaCita;
-      this.hayNotificacionesNuevas = tieneNuevas;
+    if (!idPaciente) {
+      this.isLoading = false;
+      return;
     }
-    this.isLoading = false;
+
+    // Cancelar suscripciones previas
+    this.citaSub?.unsubscribe();
+    this.notifSub?.unsubscribe();
+
+    // Escuchar cita próxima en tiempo real
+    this.citaSub = this.citasService.getProximaCita$(idPaciente).subscribe({
+      next: (cita) => {
+        this.proximaCita = cita;
+        this.isLoading = false;
+      },
+      error: () => this.isLoading = false
+    });
+
+    // Escuchar notificaciones en tiempo real
+    this.notifSub = this.notificacionesService.tieneNotificacionesPendientes$(idPaciente).subscribe({
+      next: (tiene) => {
+        this.hayNotificacionesNuevas = tiene;
+      }
+    });
   }
 
   irAgendarCita() {
